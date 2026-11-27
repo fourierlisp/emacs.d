@@ -35,9 +35,27 @@
 ;;   :demand t)
 
 
-(use-package embark-consult
-  :hook
-  (embark-collect-mode . consult-preview-at-point-mode))
+;; 仅在全新环境首次安装 embark-consult 时，临时屏蔽编译期触发的误报警告
+(let* ((first-install (not (package-installed-p 'embark-consult)))
+       (warning-suppress-types
+        (if first-install
+            (cons '(emacs) warning-suppress-types)
+          warning-suppress-types))
+       (warning-suppress-log-types
+        (if first-install
+            (cons '(emacs) warning-suppress-log-types)
+          warning-suppress-log-types)))
+  (use-package embark-consult
+    :ensure t
+    :hook
+    (embark-collect-mode . consult-preview-at-point-mode))
+  ;; 补一次加载：确保全新安装后的第一次启动（无需重启）就能立刻生效
+  (when first-install
+    (require 'embark-consult nil 'noerror)))
+
+;; (use-package embark-consult
+;;   :hook
+;;   (embark-collect-mode . consult-preview-at-point-mode))
 
 
 (use-package embark
