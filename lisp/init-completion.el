@@ -36,7 +36,6 @@
 
 
 (use-package embark-consult
-  :demand t
   :hook
   (embark-collect-mode . consult-preview-at-point-mode))
 
