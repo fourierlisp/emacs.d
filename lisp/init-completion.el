@@ -27,6 +27,23 @@
   ;; Aligns with Purcell's defaults
   (completion-category-overrides nil))
 
+
+(use-package embark-consult
+  :after (embark consult)
+  ;; Ensure loading once both `embark' and `consult' are loaded,
+  ;; even if `:hook' or `use-package-always-defer' is used. 
+  :demand t)
+
+
+;; (use-package embark-consult
+;;   :after (embark consult)
+;;   ;; Ensure loading once both `embark' and `consult' are loaded,
+;;   ;; even if `:hook' or `use-package-always-defer' is used. 
+;;   :demand t
+;;   :hook
+;;   (embark-collect-mode . consult-preview-at-point-mode))
+
+
 (use-package embark
   :after vertico
   :bind (:map vertico-map
@@ -74,13 +91,6 @@
    consult-source-bookmark
 ;;   sanityinc/consult-ripgrep-at-point  
    :preview-key "M-P"))
-
-
-(use-package embark-consult
-  :after (embark consult)
-  ;; Ensure loading once both `embark' and `consult' are loaded,
-  ;; even if `:hook' or `use-package-always-defer' is used. 
-  :demand t)
 
 
 (use-package corfu
