@@ -46,7 +46,18 @@
 
 
 (use-package consult
+  :preface
+  (declare-function consult-ripgrep "consult")
 
+  (defun sanityinc/consult-ripgrep-at-point (&optional dir initial)
+  (interactive (list current-prefix-arg
+                     (if (use-region-p)
+                         (buffer-substring-no-properties
+                          (region-beginning) (region-end))
+                       (if-let* ((s (symbol-at-point)))
+                           (symbol-name s)))))
+  (consult-ripgrep dir initial))
+  
   :init
   ;; Use Consult to display Xref references and definitions.
   (setq xref-show-xrefs-function #'consult-xref
@@ -60,7 +71,13 @@
    ;; M-s bindings in `search-map
    :map search-map
    ("l" . consult-line)
-   ("r" . consult-ripgrep))
+   ("r" . consult-ripgrep)
+   ("R" . sanityinc/consult-ripgrep-at-point)
+   ("d" . consult-find)
+   ;; 原生 C-s 过程中一键带词无缝切入 consult-line / 选历史词
+   :map isearch-mode-map
+   ("M-s l" . consult-line)
+   ("M-e" . consult-isearch-history))
 
   :config
   ;; Disable automatic previews for expensive or noisy sources;
@@ -75,22 +92,10 @@
    consult-source-recent-file
    consult-source-project-recent-file
    consult-source-bookmark
-;;   sanityinc/consult-ripgrep-at-point  
+   consult-source-file-register
+   sanityinc/consult-ripgrep-at-point  
    :preview-key "M-P"))
 
-
-;; ;; 仅在全新环境尚未安装 embark-consult 时，定点拦截编译期触发的那一条误报警告
-;; (unless (package-installed-p 'embark-consult)
-;;   (defun my/ignore-embark-consult-install-warning (orig-fn type message &rest args)
-;;     (unless (and (stringp message)
-;;                  (string-search "embark-consult should be installed" message))
-;;       (apply orig-fn type message args)))
-;;   (advice-add 'display-warning :around #'my/ignore-embark-consult-install-warning)
-;;   ;; 启动完成后自动卸载拦截器，并补加载一次 embark-consult 让当次会话直接生效
-;;   (add-hook 'emacs-startup-hook
-;;             (lambda ()
-;;               (advice-remove 'display-warning #'my/ignore-embark-consult-install-warning)
-;;               (require 'embark-consult nil 'noerror))))
 
 (use-package embark-consult
   :defer t)
@@ -101,27 +106,30 @@
   (defun sanityinc/corfu-disable-auto-in-eshell ()
     "Disable automatic popup completion in EShell."
     (setq-local corfu-auto nil))
-  
+
   (defun hhb/corfu-quit-and-newline ()
     "Quit Corfu completion and insert a newline."
     (interactive)
     (corfu-quit)
     (newline-and-indent))
+  
   :custom
   (corfu-auto t)
   (corfu-quit-no-match 'separator)
-
+  
   :hook
   (after-init . global-corfu-mode)
   (eshell-mode . sanityinc/corfu-disable-auto-in-eshell)
 
-  :bind
-  (:map corfu-map
-	("M-RET" . hhb/corfu-quit-and-newline))
+  :bind (:map corfu-map
+              ("M-RET" . hhb/corfu-quit-and-newline))
+  
   :config
   ;; Show candidate documentation popup.
-  (corfu-popupinfo-mode 1))
+  (corfu-popupinfo-mode 1)
+  (corfu-history-mode 1))
   
 
 (provide 'init-completion)
 ;;; init-completion.el ends here
+

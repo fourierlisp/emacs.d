@@ -45,8 +45,9 @@ disabled. Please upgrade if possible."))
 
 (require 'init-frame-hooks)
 (require 'init-themes)
-
 (require 'init-gui-frames)
+(require 'init-osx-keys)
+
 (require 'init-editing-utils)
 (require 'init-completion)
 (require 'init-dired)
