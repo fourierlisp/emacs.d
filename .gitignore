@@ -1,60 +1,66 @@
-/url/cache
+# ==========================================
+# 1. 会话、历史与状态文件（核心补充）
+# ==========================================
+/places
+/.emacs-places
+/history
+/recentf
+/projects
+/bookmarks
+/.bookmarks.el
 /.emacs.desktop
-/auto-save-list
-/network-security.data
 /.session
 /session.*
-/custom.el
-*.elc
-CVS
-.svn
+/frame-restore-parameters
+/tabsession.el
+/tabspaces-sessions/
+
+# ==========================================
+# 2. Emacs 临时文件、锁文件与备份
+# ==========================================
 *~
-.cvsignore
-.*.lock
-/tramp
-/TODO
-/.org-id-locations
-cookies
-/newsticker
 \#*
-/tree-sitter
-/elpa
+.#*
+.*.lock
+*.elc
+/auto-save-list/
+/tramp
+/custom.el
+/TODO
+
+# ==========================================
+# 3. 插件目录、编译缓存与内置数据
+# ==========================================
+/elpa/
 /elpa-*
 site-lisp/package/
-/swank
-/.mc-lists.el
-/var
-/.sqli_history
-/frame-restore-parameters
-/.achievements
-/.bookmarks.el
-/history
-/helm-adaptive-history
-/thumbs/
-/emms/
-/.smex-items
-/image-dired/
-/eshell
-/.cask/
-/.sx/
-/org-clock-save.el
-/ditaa*.jar
-/ido.last
-/recentf
-/viper
-/projectile-bookmarks.eld
-/anaconda-mode/
-/.historian
-/.uptimes.el
-/rake.cache
-/plantuml.jar
-/magithub
-.cache/
-/forge-database.sqlite
-/transient
-/.lsp-session-v1
-/smex-items
 /eln-cache/
-/projects
+/tree-sitter/
+/var/
+/transient/
+/url/cache/
+/network-security.data
+cookies
+/eshell/
+/image-dired/
+/thumbs/
+.cache/
+
+# ==========================================
+# 4. 常见第三方生态运行时文件（按需兼容）
+# ==========================================
+/.org-id-locations
+/org-clock-save.el
+/forge-database.sqlite
 /forge-*.sqlite
+/.lsp-session-v1
+/.mc-lists.el
+/projectile-bookmarks.eld
 /projectile.cache
+/.sqli_history
+
+# ==========================================
+# 5. 操作系统杂项
+# ==========================================
+.DS_Store
+Thumbs.db
