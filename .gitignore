@@ -2,11 +2,15 @@
 # 1. 会话、历史与状态文件（核心补充）
 # ==========================================
 /places
+/places.eld
 /.emacs-places
 /history
 /recentf
+/recentf.eld
 /projects
+/projects.eld
 /bookmarks
+/bookmarks.eld
 /.bookmarks.el
 /.emacs.desktop
 /.session
