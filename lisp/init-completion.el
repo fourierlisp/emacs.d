@@ -79,18 +79,18 @@
    :preview-key "M-P"))
 
 
-;; 仅在全新环境尚未安装 embark-consult 时，定点拦截编译期触发的那一条误报警告
-(unless (package-installed-p 'embark-consult)
-  (defun my/ignore-embark-consult-install-warning (orig-fn type message &rest args)
-    (unless (and (stringp message)
-                 (string-search "embark-consult should be installed" message))
-      (apply orig-fn type message args)))
-  (advice-add 'display-warning :around #'my/ignore-embark-consult-install-warning)
-  ;; 启动完成后自动卸载拦截器，并补加载一次 embark-consult 让当次会话直接生效
-  (add-hook 'emacs-startup-hook
-            (lambda ()
-              (advice-remove 'display-warning #'my/ignore-embark-consult-install-warning)
-              (require 'embark-consult nil 'noerror))))
+;; ;; 仅在全新环境尚未安装 embark-consult 时，定点拦截编译期触发的那一条误报警告
+;; (unless (package-installed-p 'embark-consult)
+;;   (defun my/ignore-embark-consult-install-warning (orig-fn type message &rest args)
+;;     (unless (and (stringp message)
+;;                  (string-search "embark-consult should be installed" message))
+;;       (apply orig-fn type message args)))
+;;   (advice-add 'display-warning :around #'my/ignore-embark-consult-install-warning)
+;;   ;; 启动完成后自动卸载拦截器，并补加载一次 embark-consult 让当次会话直接生效
+;;   (add-hook 'emacs-startup-hook
+;;             (lambda ()
+;;               (advice-remove 'display-warning #'my/ignore-embark-consult-install-warning)
+;;               (require 'embark-consult nil 'noerror))))
 
 (use-package embark-consult
   :defer t)
