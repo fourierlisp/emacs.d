@@ -45,13 +45,14 @@ disabled. Please upgrade if possible."))
 
 (require 'init-frame-hooks)
 (require 'init-themes)
-(require 'init-gui-frames)
 (require 'init-osx-keys)
+(require 'init-gui-frames)
 
-(require 'init-editing-utils)
 (require 'init-completion)
-(require 'init-dired)
+(require 'init-editing-utils)
+(require 'init-sessions)
 
+(require 'init-dired)
 (require 'init-isearch)
 
 ;; 6. 【最后加载】让 custom.el 中的设置生效
