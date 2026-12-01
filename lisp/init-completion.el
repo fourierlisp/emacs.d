@@ -6,7 +6,9 @@
   :ensure nil
   :custom
   (tab-always-indent 'complete)
-  (completion-cycle-threshold 4))
+  (completion-cycle-threshold 4)
+  ;; Emacs 30+: 防止 text-mode/org-mode 下 corfu-auto 触发 ispell 导致卡顿或报错
+  (text-mode-ispell-word-completion nil))
 
 
 (use-package vertico
@@ -26,36 +28,6 @@
   (completion-category-defaults nil)
   ;; Aligns with Purcell's defaults
   (completion-category-overrides nil))
-
-
-;; (use-package embark-consult
-;;   :after (embark consult)
-;;   ;; Ensure loading once both `embark' and `consult' are loaded,
-;;   ;; even if `:hook' or `use-package-always-defer' is used. 
-;;   :demand t)
-
-
-;; 仅在全新环境首次安装 embark-consult 时，临时屏蔽编译期触发的误报警告
-(let* ((first-install (not (package-installed-p 'embark-consult)))
-       (warning-suppress-types
-        (if first-install
-            (cons '(emacs) warning-suppress-types)
-          warning-suppress-types))
-       (warning-suppress-log-types
-        (if first-install
-            (cons '(emacs) warning-suppress-log-types)
-          warning-suppress-log-types)))
-  (use-package embark-consult
-    :ensure t
-    :hook
-    (embark-collect-mode . consult-preview-at-point-mode))
-  ;; 补一次加载：确保全新安装后的第一次启动（无需重启）就能立刻生效
-  (when first-install
-    (require 'embark-consult nil 'noerror)))
-
-;; (use-package embark-consult
-;;   :hook
-;;   (embark-collect-mode . consult-preview-at-point-mode))
 
 
 (use-package embark
@@ -107,6 +79,23 @@
    :preview-key "M-P"))
 
 
+;; 仅在全新环境尚未安装 embark-consult 时，定点拦截编译期触发的那一条误报警告
+(unless (package-installed-p 'embark-consult)
+  (defun my/ignore-embark-consult-install-warning (orig-fn type message &rest args)
+    (unless (and (stringp message)
+                 (string-search "embark-consult should be installed" message))
+      (apply orig-fn type message args)))
+  (advice-add 'display-warning :around #'my/ignore-embark-consult-install-warning)
+  ;; 启动完成后自动卸载拦截器，并补加载一次 embark-consult 让当次会话直接生效
+  (add-hook 'emacs-startup-hook
+            (lambda ()
+              (advice-remove 'display-warning #'my/ignore-embark-consult-install-warning)
+              (require 'embark-consult nil 'noerror))))
+
+(use-package embark-consult
+  :defer t)
+
+
 (use-package corfu
   :preface
   (defun sanityinc/corfu-disable-auto-in-eshell ()
@@ -136,53 +125,3 @@
 
 (provide 'init-completion)
 ;;; init-completion.el ends here
-
-
-;; ;; ----------------------------------------------------------------
-;; ;; Consult
-;; ;; ----------------------------------------------------------------
-
-;; (use-package consult
-;;   :ensure t
-;;   :preface
-;;   ;; Search using the active region or symbol at point.
-;;   (defun sanityinc/consult-ripgrep-at-point (&optional dir initial)
-;;     "Search with `consult-ripgrep', using region or symbol at point."
-;;     (interactive
-;;      (list current-prefix-arg
-;;            (if (use-region-p)
-;;                (buffer-substring-no-properties
-;;                 (region-beginning) (region-end))
-;;              (when-let* ((s (symbol-at-point)))
-;;                (symbol-name s)))))
-;;     (consult-ripgrep dir initial))
-
-;;   :init
-;;   ;; Use Consult to display Xref references.
-;;   (setq xref-show-xrefs-function #'consult-xref)
-
-;;   ;; Bind M-? only when ripgrep is available.
-;;   (when (executable-find "rg")
-;;     (keymap-global-set "M-?" #'sanityinc/consult-ripgrep-at-point))
-
-;;   :bind
-;;   (([remap switch-to-buffer] . consult-buffer)
-;;    ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
-;;    ([remap switch-to-buffer-other-frame] . consult-buffer-other-frame)
-;;    ([remap goto-line] . consult-goto-line))
-
-;;   :config
-;;   ;; Disable live preview for expensive or noisy sources; press M-P manually.
-;;   (consult-customize
-;;    consult-ripgrep
-;;    consult-git-grep
-;;    consult-grep
-;;    consult-bookmark
-;;    consult-recent-file
-;;    consult-xref
-;;    consult-source-recent-file
-;;    consult-source-project-recent-file
-;;    consult-source-bookmark
-;;    sanityinc/consult-ripgrep-at-point
-;;    :preview-key "M-P"))
-

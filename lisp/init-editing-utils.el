@@ -59,7 +59,6 @@
   (delete-old-versions t)    ;; 超出数量的旧版本自动静默清理
   ;; 在左侧边缘栏显示文件首尾与滚动指示符
   (indicate-buffer-boundaries 'left)
-
   :bind
   ("M-Z" . zap-up-to-char)
   ("C-." . set-mark-command)
@@ -71,7 +70,7 @@
   :ensure nil
   :defer t
   :custom
-  (bookmark-default-file (locate-user-emacs-file ".bookmarks.el")))
+  (bookmark-default-file (locate-user-emacs-file "var/bookmarks.el")))
 
 
 ;; Ediff 窗口布局（内置模块，按需延迟加载）
@@ -101,17 +100,12 @@
 (use-package autorevert
   :ensure nil
   :hook (after-init . global-auto-revert-mode)
+  :diminish auto-revert-mode
   :custom
   (global-auto-revert-non-file-buffers t)
-  (auto-revert-verbose t)
-  ;; 原生置空状态栏提示文字，无需安装第三方 diminish 包即可隐藏 " ARev"
-  (auto-revert-mode-text "")
-  ;; 关键修复：在软链接 + Dropbox 环境下关闭文件通知，改用定时轮询时间戳（100% 稳定）,
-  ;; 以后上了git再删
-  (auto-revert-use-notify nil)
-  (auto-revert-interval 5)) ;; 每 5 秒检查一次（默认 5 秒）
+  (auto-revert-verbose nil))
 
-
+  
 ;; 超长行文件卡顿防护（Emacs 27.1+ 内置）
 (use-package so-long
   :ensure nil
@@ -127,6 +121,7 @@
 
 (keymap-global-set "S-<return>" #'sanityinc/newline-at-end-of-line)
 
+
 ;; 行号显示（Emacs 26.1+ 内置，使用标准库名 display-line-numbers）
 (use-package display-line-numbers
   :ensure nil
@@ -140,22 +135,20 @@
   :ensure nil
   :hook (prog-mode . display-fill-column-indicator-mode)
   :custom
-  (display-fill-column-indicator-character ?|)
-  )
+  (display-fill-column-indicator-character ?|))
 
 
 ;; Rainbow Delimiters
 (use-package rainbow-delimiters
-  :ensure t
   :hook (prog-mode . rainbow-delimiters-mode)) 
 
+
 (use-package symbol-overlay
-  :ensure t
   :diminish
   :custom
   ;; 光标停顿多久后自动触发浅色感应高亮（默认是 0.5 秒，改到 0.2 更灵敏）
   (symbol-overlay-idle-timer 0.2)
-  :hook (prog-mode html-mode yaml-mode conf-mode)
+  :hook (prog-mode html-mode html-ts-mode yaml-mode yaml-ts-mode conf-mode)
   :bind (:map symbol-overlay-mode-map
          ("M-i" . symbol-overlay-put)
          ("M-I" . symbol-overlay-remove-all)
@@ -165,7 +158,6 @@
 
 ;; 把换页符 ^L (\f) 渲染为漂亮的水平分割线
 (use-package page-break-lines
-  :ensure t
   :diminish
   :hook (after-init . global-page-break-lines-mode))
 
@@ -204,12 +196,14 @@
 
 ;; 多光标同时编辑（影分身神器）
 (use-package multiple-cursors
+  :custom
+  (mc/list-file (locate-user-emacs-file "var/mc-lists.el"))
   :bind (("C-<" . mc/mark-previous-like-this)
          ("C->" . mc/mark-next-like-this)
          ("C-c C-<" . mc/mark-all-like-this)))
 
 
-;; M-m : back-to-identation
+;; M-m : back-to-indentation
 
 
 ;; 整行（或选中代码块）上下平移与一键克隆
@@ -218,6 +212,7 @@
          ("M-S-<down>" . move-dup-move-lines-down)
          ("C-c d" . move-dup-duplicate-down)
          ("C-c u" . move-dup-duplicate-up)))
+
 
 ;; 未选中区域时，按 M-w / C-w 直接复制 / 剪切当前整行💡 进阶彩蛋：它还支持配合数字前
 ;; 缀！比如不选中文字时，你按 M-3 C-w，就会一口气剪切掉从当前行开始的连续 3 整行；按
