@@ -63,5 +63,26 @@ Selectively runs either `after-make-console-frame-hooks' or
 
 (add-hook 'after-make-window-system-frame-hooks #'hhb/setup-gui-fonts)
 
+
+;; add by hhb: 等待窗口在当前屏幕落位后再全屏（兼容启动、C-x 5 2 与 emacsclient -c）
+(defun hhb/schedule-fullscreen (&optional frame)
+  "Delay fullscreen slightly so WM places FRAME on the current monitor first."
+  (let ((target (or frame (selected-frame))))
+    (when (and (display-graphic-p target)
+               (not (frame-parent target))
+               (not (eq (frame-parameter target 'minibuffer) 'only)))
+      (run-at-time
+       0.1 nil
+       (lambda (f)
+         (when (and (frame-live-p f)
+                    (not (memq (frame-parameter f 'fullscreen)
+                               '(fullboth fullscreen))))
+           (with-selected-frame f
+             (toggle-frame-fullscreen))))
+       target))))
+
+(add-hook 'window-setup-hook #'hhb/schedule-fullscreen)
+(add-hook 'after-make-frame-functions #'hhb/schedule-fullscreen)
+
 (provide 'init-frame-hooks)
 ;;; init-frame-hooks.el ends here
