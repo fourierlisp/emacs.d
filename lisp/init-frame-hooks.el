@@ -35,18 +35,6 @@ Selectively runs either `after-make-console-frame-hooks' or
 ;;     (when (find-font (font-spec :name en-font-name))
 ;;       (set-frame-font (format "%s-%d" en-font-name en-font-size) t t))))
 
-
-;; ;; add by hhb: 将字体设置函数添加到 GUI 帧创建后的钩子中
-;; (defun hhb/setup-gui-fonts ()
-;;   "Set default English and CJK fonts for GUI frames."
-;;   (let ((font-name "Maple Mono Normal NF CN")
-;;         ;; macOS 使用你调好的 23；Debian 按此前 25/20 比例换算为 18（可按实际观感微调）
-;;         (font-size (if (eq system-type 'darwin) 23 25)))
-;;     (when (find-font (font-spec :family font-name))
-;;       (set-frame-font (format "%s-%d" font-name font-size) t t)
-;;       (dolist (charset '(kana han cjk-misc bopomofo))
-;;         (set-fontset-font t charset (font-spec :family font-name))))))
-
 ;; add by hhb: 首个 GUI 窗口创建后设置默认与 CJK 字体，生效后自动卸载钩子
 (defun hhb/setup-gui-fonts ()
   "Set default and CJK fonts for GUI frames once."
@@ -64,6 +52,26 @@ Selectively runs either `after-make-console-frame-hooks' or
 (add-hook 'after-make-window-system-frame-hooks #'hhb/setup-gui-fonts)
 
 
+;; ;; add by hhb: 等待窗口在当前屏幕落位后再全屏（兼容启动、C-x 5 2 与 emacsclient -c）
+;; (defun hhb/schedule-fullscreen (&optional frame)
+;;   "Delay fullscreen slightly so WM places FRAME on the current monitor first."
+;;   (let ((target (or frame (selected-frame))))
+;;     (when (and (display-graphic-p target)
+;;                (not (frame-parent target))
+;;                (not (eq (frame-parameter target 'minibuffer) 'only)))
+;;       (run-at-time
+;;        0.1 nil
+;;        (lambda (f)
+;;          (when (and (frame-live-p f)
+;;                     (not (memq (frame-parameter f 'fullscreen)
+;;                                '(fullboth fullscreen))))
+;;            (with-selected-frame f
+;;              (toggle-frame-fullscreen))))
+;;        target))))
+
+;; (add-hook 'window-setup-hook #'hhb/schedule-fullscreen)
+;; (add-hook 'after-make-frame-functions #'hhb/schedule-fullscreen)
+
 ;; add by hhb: 等待窗口在当前屏幕落位后再全屏（兼容启动、C-x 5 2 与 emacsclient -c）
 (defun hhb/schedule-fullscreen (&optional frame)
   "Delay fullscreen slightly so WM places FRAME on the current monitor first."
@@ -72,7 +80,7 @@ Selectively runs either `after-make-console-frame-hooks' or
                (not (frame-parent target))
                (not (eq (frame-parameter target 'minibuffer) 'only)))
       (run-at-time
-       0.1 nil
+       0.2 nil
        (lambda (f)
          (when (and (frame-live-p f)
                     (not (memq (frame-parameter f 'fullscreen)
@@ -81,8 +89,9 @@ Selectively runs either `after-make-console-frame-hooks' or
              (toggle-frame-fullscreen))))
        target))))
 
-(add-hook 'window-setup-hook #'hhb/schedule-fullscreen)
-(add-hook 'after-make-frame-functions #'hhb/schedule-fullscreen)
+;; 100 确保排在 bufferlo 等启动末尾钩子（t/90）之后再开始延时，避免时间被同步加载吞掉
+(add-hook 'window-setup-hook #'hhb/schedule-fullscreen 100)
+(add-hook 'after-make-frame-functions #'hhb/schedule-fullscreen 100)
 
 (provide 'init-frame-hooks)
 ;;; init-frame-hooks.el ends here
