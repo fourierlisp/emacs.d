@@ -53,6 +53,7 @@
   (bufferlo-bookmarks-auto-save-interval 120)     ; 每 2 分钟静默保存活跃的书签工作区
   (bufferlo-bookmarks-save-at-emacs-exit 'all)    ; 退出 Emacs 时保存活跃书签
   (bufferlo-bookmarks-load-at-emacs-startup 'all) ; 启动时自动恢复已保存的工作区
+  (bufferlo-bookmark-inhibit-bookmark-point t)
   :config
   ;; 确保上述所有选项生效后再启用 mode
   (bufferlo-mode 1)
