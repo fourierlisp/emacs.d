@@ -25,7 +25,7 @@ disabled. Please upgrade if possible."))
 ;; Defer fontification while input is pending.
 (setq jit-lock-defer-time 0)
 
-;; 所有新建的 Emacs 窗口都默认真全屏（包括 emacsclient -c 打开的窗口）
+;; 所有新建的 Emacs 窗口都默认为真全屏（包括 emacsclient -c 打开的窗口）
 (add-to-list 'default-frame-alist '(fullscreen . fullboth))
 
 ;; 1. 将 lisp/ 目录加入加载路径
@@ -62,7 +62,6 @@ disabled. Please upgrade if possible."))
 ;; （如果你希望手写代码的优先级永远高于 custom.el，也可以把下面两行移到第 2 步下面）
 (when (file-exists-p custom-file)
   (load custom-file))
-
 
 (provide 'init)
 ;;; init.el ends here
