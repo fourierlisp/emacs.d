@@ -36,17 +36,30 @@ Selectively runs either `after-make-console-frame-hooks' or
 ;;       (set-frame-font (format "%s-%d" en-font-name en-font-size) t t))))
 
 
-;; add by hhb: 将字体设置函数添加到 GUI 帧创建后的钩子中
-(defun hhb/setup-gui-fonts ()
-  "Set default English and CJK fonts for GUI frames."
-  (let ((font-name "Maple Mono Normal NF CN")
-        ;; macOS 使用你调好的 23；Debian 按此前 25/20 比例换算为 18（可按实际观感微调）
-        (font-size (if (eq system-type 'darwin) 23 18)))
-    (when (find-font (font-spec :family font-name))
-      (set-frame-font (format "%s-%d" font-name font-size) t t)
-      (dolist (charset '(kana han cjk-misc bopomofo))
-        (set-fontset-font t charset (font-spec :family font-name))))))
+;; ;; add by hhb: 将字体设置函数添加到 GUI 帧创建后的钩子中
+;; (defun hhb/setup-gui-fonts ()
+;;   "Set default English and CJK fonts for GUI frames."
+;;   (let ((font-name "Maple Mono Normal NF CN")
+;;         ;; macOS 使用你调好的 23；Debian 按此前 25/20 比例换算为 18（可按实际观感微调）
+;;         (font-size (if (eq system-type 'darwin) 23 25)))
+;;     (when (find-font (font-spec :family font-name))
+;;       (set-frame-font (format "%s-%d" font-name font-size) t t)
+;;       (dolist (charset '(kana han cjk-misc bopomofo))
+;;         (set-fontset-font t charset (font-spec :family font-name))))))
 
+;; add by hhb: 首个 GUI 窗口创建后设置默认与 CJK 字体，生效后自动卸载钩子
+(defun hhb/setup-gui-fonts ()
+  "Set default and CJK fonts for GUI frames once."
+  (let* ((font "Maple Mono Normal NF CN")
+         ;; macOS 用 23pt（浮点）；Linux 锁定 25px（整数，5 的倍数防止 24px 错位）
+         (spec (font-spec :family font
+                          :size (if (eq system-type 'darwin) 23.0 25))))
+    (when (find-font spec)
+      (set-face-attribute 'default nil :font spec)
+      (set-face-attribute 'fixed-pitch nil :family font)
+      (dolist (script '(han cjk-misc kana))
+        (set-fontset-font t script (font-spec :family font)))
+      (remove-hook 'after-make-window-system-frame-hooks #'hhb/setup-gui-fonts))))
 
 (add-hook 'after-make-window-system-frame-hooks #'hhb/setup-gui-fonts)
 

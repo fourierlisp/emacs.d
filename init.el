@@ -25,8 +25,8 @@ disabled. Please upgrade if possible."))
 ;; Defer fontification while input is pending.
 (setq jit-lock-defer-time 0)
 
-;; 所有新建的 Emacs 窗口都默认为真全屏（包括 emacsclient -c 打开的窗口）
-(add-to-list 'default-frame-alist '(fullscreen . fullboth))
+;; ;; 所有新建的 Emacs 窗口都默认为真全屏（包括 emacsclient -c 打开的窗口）
+;; (add-to-list 'default-frame-alist '(fullscreen . fullboth))
 
 ;; 1. 将 lisp/ 目录加入加载路径
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
