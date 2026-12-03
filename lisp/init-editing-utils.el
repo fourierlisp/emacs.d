@@ -42,7 +42,7 @@
   ;; 彻底禁用锁文件（防止 .# 死链接干扰开发工具/构建监听器）
   (create-lockfiles nil)
   ;; 自动保存文件与崩溃恢复索引（集中存进 var/）
-  (auto-save-default t)
+  (auto-save-default nil)
   (auto-save-file-name-transforms
    `((".*" ,(locate-user-emacs-file "var/autosave/") t)))
   (auto-save-list-file-prefix
