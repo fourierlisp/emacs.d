@@ -103,7 +103,7 @@
   :diminish auto-revert-mode
   :custom
   (global-auto-revert-non-file-buffers t)
-  (auto-revert-verbose nil))
+  (auto-revert-verbose t))
 
   
 ;; 超长行文件卡顿防护（Emacs 27.1+ 内置）

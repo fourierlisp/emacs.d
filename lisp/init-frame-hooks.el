@@ -26,15 +26,6 @@ Selectively runs either `after-make-console-frame-hooks' or
                   (run-after-make-frame-hooks sanityinc/initial-frame))))
 
 
-;; ;; add by hhb: 将字体设置函数添加到 GUI 帧创建后的钩子中
-;; (defun hhb/setup-gui-fonts ()
-;;   "Set default English and CJK fonts for GUI frames safely."
-;;   (let ((en-font-name "Ubuntu Mono")
-;;         (en-font-size (if (eq system-type 'darwin) 25 20)))
-;;     ;; 先检查系统中是否安装了 Ubuntu Mono 字体，安装了才设置，防止换电脑报错
-;;     (when (find-font (font-spec :name en-font-name))
-;;       (set-frame-font (format "%s-%d" en-font-name en-font-size) t t))))
-
 ;; add by hhb: 首个 GUI 窗口创建后设置默认与 CJK 字体，生效后自动卸载钩子
 (defun hhb/setup-gui-fonts ()
   "Set default and CJK fonts for GUI frames once."
@@ -51,26 +42,6 @@ Selectively runs either `after-make-console-frame-hooks' or
 
 (add-hook 'after-make-window-system-frame-hooks #'hhb/setup-gui-fonts)
 
-
-;; ;; add by hhb: 等待窗口在当前屏幕落位后再全屏（兼容启动、C-x 5 2 与 emacsclient -c）
-;; (defun hhb/schedule-fullscreen (&optional frame)
-;;   "Delay fullscreen slightly so WM places FRAME on the current monitor first."
-;;   (let ((target (or frame (selected-frame))))
-;;     (when (and (display-graphic-p target)
-;;                (not (frame-parent target))
-;;                (not (eq (frame-parameter target 'minibuffer) 'only)))
-;;       (run-at-time
-;;        0.1 nil
-;;        (lambda (f)
-;;          (when (and (frame-live-p f)
-;;                     (not (memq (frame-parameter f 'fullscreen)
-;;                                '(fullboth fullscreen))))
-;;            (with-selected-frame f
-;;              (toggle-frame-fullscreen))))
-;;        target))))
-
-;; (add-hook 'window-setup-hook #'hhb/schedule-fullscreen)
-;; (add-hook 'after-make-frame-functions #'hhb/schedule-fullscreen)
 
 ;; add by hhb: 等待窗口在当前屏幕落位后再全屏（兼容启动、C-x 5 2 与 emacsclient -c）
 (defun hhb/schedule-fullscreen (&optional frame)
