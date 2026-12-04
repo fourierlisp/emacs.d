@@ -127,8 +127,21 @@
   :config
   ;; Show candidate documentation popup.
   (corfu-popupinfo-mode 1)
-  (corfu-history-mode 1))
+  (corfu-history-mode 1)
+  (with-eval-after-load 'savehist
+    (add-to-list 'savehist-additional-variables 'corfu-history)))
   
+
+(use-package hippie-exp
+  :ensure nil
+  :bind ([remap dabbrev-expand] . hippie-expand)
+  :custom
+  (hippie-expand-try-functions-list
+   '(try-complete-file-name-partially
+     try-complete-file-name
+     try-expand-dabbrev
+     try-expand-dabbrev-all-buffers
+     try-expand-dabbrev-from-kill)))
 
 (provide 'init-completion)
 ;;; init-completion.el ends here
