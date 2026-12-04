@@ -16,8 +16,8 @@
   :init
   ;; 确保运行时目录存在(尤其是auto-save-file-name-transforms不会自动创建目录)
   (dolist (var-dir '("var/autosave/"
-		     "var/backup/"
-		     "var/auto-save-list/"))
+                     "var/backup/"
+                     "var/auto-save-list/"))
     (make-directory (locate-user-emacs-file var-dir) t))
 
   ;; 批量解锁默认被禁用的聚焦（Narrowing）与选区大小写转换命令
@@ -105,7 +105,7 @@
   (global-auto-revert-non-file-buffers t)
   (auto-revert-verbose t))
 
-  
+
 ;; 超长行文件卡顿防护（Emacs 27.1+ 内置）
 (use-package so-long
   :ensure nil
@@ -140,7 +140,7 @@
 
 ;; Rainbow Delimiters
 (use-package rainbow-delimiters
-  :hook (prog-mode . rainbow-delimiters-mode)) 
+  :hook (prog-mode . rainbow-delimiters-mode))
 
 
 (use-package symbol-overlay

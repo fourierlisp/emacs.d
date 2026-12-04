@@ -50,12 +50,13 @@ disabled. Please upgrade if possible."))
 
 (require 'init-completion)
 (require 'init-editing-utils)
+(require 'init-whitespace)
 
 (require 'init-sessions)
 (require 'init-windows)
 (require 'init-project)
-
 (require 'init-ibuffer)
+
 (require 'init-dired)
 (require 'init-isearch)
 

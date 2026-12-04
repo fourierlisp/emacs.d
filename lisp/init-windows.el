@@ -16,7 +16,7 @@
    ;; Emacs 30+ 专用：给每个标签左右各加 1 个空格留白，不贴边
   (defun my/tab-bar-tab-padding (name _tab _i)
     (concat " " name " "))
-  
+
   (setopt tab-bar-show t
           tab-bar-close-button-show nil
           tab-bar-new-button-show nil
@@ -39,7 +39,7 @@
    '(tab-bar ((t (:box nil :height 0.85))))
    '(tab-bar-tab ((t (:box nil :weight bold))))
    '(tab-bar-tab-inactive ((t (:box nil)))))
-  
+
   (tab-bar-mode 1))
 
 
@@ -51,15 +51,15 @@
   :bind (("C-x B"   . bufferlo-switch-to-buffer) ; 保留 C-x b 给 Consult；C-u C-x B 可看全局
          ("C-c w i" . bufferlo-ibuffer)          ; / L 可看孤儿 buffer
          ("C-c w -" . bufferlo-remove)           ; 将当前 Buffer 移出当前 Tab（不杀 buffer）
-         ("C-c w j" . bufferlo-bm-raise)        
-         ("C-c w s" . bufferlo-bm-tab-save)     
+         ("C-c w j" . bufferlo-bm-raise)
+         ("C-c w s" . bufferlo-bm-tab-save)
          ("C-c w u" . bufferlo-bm-tab-save-curr) ; 立即更新当前 Tab 书签状态
-         ("C-c w l" . bufferlo-bm-tab-load)     
-         ("C-c w L" . bufferlo-bms-load)        
-         ("C-c w k" . bufferlo-bm-close)        
+         ("C-c w l" . bufferlo-bm-tab-load)
+         ("C-c w L" . bufferlo-bms-load)
+         ("C-c w k" . bufferlo-bm-close)
          ("C-c w S" . bufferlo-set-save)         ; 保存多个 Tab 为一套书签集
-         ("C-c w O" . bufferlo-set-load)        
-         ("C-c w b" . bufferlo-bury)             
+         ("C-c w O" . bufferlo-set-load)
+         ("C-c w b" . bufferlo-bury)
          ("C-c w c" . bufferlo-remove-non-exclusive-buffers))
   :custom
   ;; 1. 隔离与 ibuffer 增强（必须在开启 bufferlo-mode 前设置）
@@ -70,15 +70,21 @@
   ;; 2. 稳定性与防误删策略
   (bufferlo-bookmark-tab-replace-policy 'new)    ; 解决 C-c w L 互冲
   (bufferlo-bookmark-tab-duplicate-policy 'raise)
-  (bufferlo-kill-modified-buffers-policy nil)  
-  (bufferlo-close-tab-kill-buffers-prompt t)  
-  (bufferlo-bookmark-tab-save-on-close 'when-bookmarked) 
+  (bufferlo-kill-modified-buffers-policy nil)
+  (bufferlo-close-tab-kill-buffers-prompt t)
+  (bufferlo-bookmark-tab-save-on-close 'when-bookmarked)
 
   ;; 3. 原生书签式持久化（定时保存 + 退出保存 + 启动自动恢复）
-  (bufferlo-bookmarks-auto-save-interval 120)     
-  (bufferlo-bookmarks-save-at-emacs-exit 'all)    
-  (bufferlo-bookmarks-load-at-emacs-startup 'noload) 
+  (bufferlo-bookmarks-auto-save-interval 120)
+  (bufferlo-bookmarks-save-at-emacs-exit 'all)
+  (bufferlo-bookmarks-load-at-emacs-startup 'noload)
   (bufferlo-bookmark-inhibit-bookmark-point t)
+
+  ; [新增] 排除隐藏 Buffer 和 *Help*/*Messages*/*Completions* 等临时特殊 Buffer，避免书签保存报错
+  (bufferlo-bookmark-buffers-exclude-filters
+   (list (rx bos " " (1+ anything))          ; 忽略空格开头的内部隐藏 buffer
+         (rx bos "*" (1+ anything) "*")))    ; 忽略 *...* 特殊 buffer
+
   :config
   (bufferlo-mode 1)
 
