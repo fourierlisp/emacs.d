@@ -3,14 +3,11 @@
 ;;; Code:
 
 (use-package gcmh
-  :demand t
+  :diminish gcmh-mode
   :init
   ;; GC threshold during normal Emacs usage.
   (setq gcmh-high-cons-threshold (* 128 1024 1024))
-  :diminish gcmh-mode
-  :config
-  ;; Enable GCMH globally.
-  (gcmh-mode 1))
+  :hook (after-init . gcmh-mode))
 
 (provide 'init-gcmh)
 ;;; init-gcmh.el ends here

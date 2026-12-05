@@ -10,6 +10,13 @@
 
 (setq package-enable-at-startup nil)
 
+;; Adjust garbage collection threshold for early startup
+(setq gc-cons-threshold (* 128 1024 1024))
 
 (provide 'early-init)
+
+;; Local Variables:
+;; coding: utf-8
+;; no-byte-compile: t
+;; End:
 ;;; early-init.el ends here

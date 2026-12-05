@@ -10,13 +10,9 @@
   (when (version< emacs-version minver)
     (error "Your Emacs is too old -- this config requires v%s or higher" minver)))
 (when (version< emacs-version "30.1")
-  (message "Your Emacs is old, and some functionality in this config will be
-disabled. Please upgrade if possible."))
+  (message "Your Emacs is old, and some functionality in this config will be disabled. Please upgrade if possible."))
 
 (defconst *is-a-mac* (eq system-type 'darwin))
-
-;; Adjust garbage collection threshold for early startup (see use of gcmh below)
-(setq gc-cons-threshold (* 128 1024 1024))
 
 ;; Process performance tuning
 (setq read-process-output-max (* 4 1024 1024))
@@ -68,4 +64,10 @@ disabled. Please upgrade if possible."))
 (when (file-exists-p custom-file)
   (load custom-file))
 
-;; (toggle-frame-fullscreen)
+(provide 'init)
+
+;; Local Variables:
+;; coding: utf-8
+;; no-byte-compile: t
+;; End:
+;;; init.el ends here
