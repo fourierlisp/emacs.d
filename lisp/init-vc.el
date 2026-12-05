@@ -1,0 +1,19 @@
+;;; init-vc.el --- Version control support -*- lexical-binding: t -*-
+;;; Commentary:
+
+;; Most version control packages are configured separately: see
+;; init-git.el, for example.
+
+;;; Code:
+
+(use-package diff-hl
+  :hook
+  (after-init . global-diff-hl-mode)
+  (dired-mode . diff-hl-dired-mode-unless-remote)
+  (magit-pre-refresh . diff-hl-magit-pre-refresh)
+  (magit-post-refresh . diff-hl-magit-post-refresh)
+  :config
+  (global-diff-hl-show-hunk-mouse-mode 1))
+
+(provide 'init-vc)
+;;; init-vc.el ends here

@@ -19,18 +19,6 @@
 (use-package diredfl
   :hook (dired-mode . diredfl-mode))
 
-;; (use-package diff-hl
-;;   :hook
-;;   (prog-mode . diff-hl-mode)
-;;   (dired-mode . diff-hl-dired-mode))
-
-;; 建议：若以后整理出 init-vc.el / init-git.el，把这一整块移过去最合理
-(use-package diff-hl
-  :hook
-  ((prog-mode text-mode conf-mode) . diff-hl-mode) ; 覆盖代码、笔记和配置文件
-  (dired-mode . diff-hl-dired-mode)
-  (magit-pre-refresh . diff-hl-magit-pre-refresh)  ; Magit 提交后自动刷新高亮
-  (magit-post-refresh . diff-hl-magit-post-refresh))
 
 (use-package nerd-icons-dired
   :hook (dired-mode . nerd-icons-dired-mode))
@@ -39,5 +27,3 @@
 
 (provide 'init-dired)
 ;;; init-dired.el ends here
-
-

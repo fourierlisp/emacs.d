@@ -9,7 +9,7 @@
   :ensure nil
   :defer t
   :custom
-  (project-vc-extra-root-markers '(".project" "pyproject.toml" "Cargo.toml" "package.json"))
+  (project-vc-extra-root-markers '(".project" "pyproject.toml" "package.json"))
   (project-mode-line t)
   :config
   (when (executable-find "rg")

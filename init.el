@@ -36,6 +36,7 @@ disabled. Please upgrade if possible."))
 
 ;; 4. 初始化包管理器与 use-package 基础设置
 (require 'init-elpa)  ;; Machinery for installing required packages
+(require 'init-exec-path)
 
 (use-package diminish
   )
@@ -47,8 +48,8 @@ disabled. Please upgrade if possible."))
 (require 'init-themes)
 (require 'init-osx-keys)
 (require 'init-gui-frames)
-
 (require 'init-completion)
+
 (require 'init-editing-utils)
 (require 'init-whitespace)
 
@@ -60,12 +61,11 @@ disabled. Please upgrade if possible."))
 (require 'init-dired)
 (require 'init-isearch)
 
+(require 'init-vc)
+
 ;; 6. 【最后加载】让 custom.el 中的设置生效
 ;; （如果你希望手写代码的优先级永远高于 custom.el，也可以把下面两行移到第 2 步下面）
 (when (file-exists-p custom-file)
   (load custom-file))
 
 ;; (toggle-frame-fullscreen)
-
-(provide 'init)
-;;; init.el ends here
