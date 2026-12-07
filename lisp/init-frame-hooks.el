@@ -26,7 +26,7 @@ Selectively runs either `after-make-console-frame-hooks' or
                   (run-after-make-frame-hooks sanityinc/initial-frame))))
 
 
-;; add by hhb: 首个 GUI 窗口创建后设置默认与 CJK 字体，生效后自动卸载钩子
+;; add by hhb: 首个 GUI 窗口创建后设置字体，生效后自动卸载钩子
 (defun hhb/setup-gui-fonts ()
   "Set default and CJK fonts for GUI frames once."
   (let* ((font "Maple Mono Normal NF CN")
