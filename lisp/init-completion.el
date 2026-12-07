@@ -33,9 +33,9 @@
 (use-package embark
   :after vertico
   :bind (:map vertico-map
-	      ("C-c C-o" . embark-export)
-	      ("C-c C-c" . embark-act)
-	      ("C-c C-l" . embark-collect))
+              ("C-c C-o" . embark-export)
+              ("C-c C-c" . embark-act)
+              ("C-c C-l" . embark-collect))
   ;; :config
   ;; ;; Compatibility with whole-line-or-region:
   ;; ;; https://github.com/purcell/whole-line-or-region/issues/30#issuecomment-3388095018
@@ -57,7 +57,7 @@
                        (if-let* ((s (symbol-at-point)))
                            (symbol-name s)))))
   (consult-ripgrep dir initial))
-  
+
   :init
   ;; Use Consult to display Xref references and definitions.
   (setq xref-show-xrefs-function #'consult-xref
@@ -93,7 +93,7 @@
    consult-source-project-recent-file
    consult-source-bookmark
    consult-source-file-register
-   sanityinc/consult-ripgrep-at-point  
+   sanityinc/consult-ripgrep-at-point
    :preview-key "M-P"))
 
 
@@ -112,25 +112,25 @@
     (interactive)
     (corfu-quit)
     (newline-and-indent))
-  
+
   :custom
   (corfu-auto t)
   (corfu-quit-no-match 'separator)
-  
+
   :hook
   (after-init . global-corfu-mode)
   (eshell-mode . sanityinc/corfu-disable-auto-in-eshell)
 
   :bind (:map corfu-map
               ("M-RET" . hhb/corfu-quit-and-newline))
-  
+
   :config
   ;; Show candidate documentation popup.
   (corfu-popupinfo-mode 1)
   (corfu-history-mode 1)
   (with-eval-after-load 'savehist
     (add-to-list 'savehist-additional-variables 'corfu-history)))
-  
+
 
 (use-package hippie-exp
   :ensure nil
@@ -145,4 +145,3 @@
 
 (provide 'init-completion)
 ;;; init-completion.el ends here
-

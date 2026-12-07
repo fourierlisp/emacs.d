@@ -59,6 +59,9 @@
 
 (require 'init-vc)
 
+(require 'init-locales)
+(require 'init-org)
+
 ;; 6. 【最后加载】让 custom.el 中的设置生效
 ;; （如果你希望手写代码的优先级永远高于 custom.el，也可以把下面两行移到第 2 步下面）
 (when (file-exists-p custom-file)

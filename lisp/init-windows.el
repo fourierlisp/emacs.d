@@ -44,24 +44,24 @@
 
 
 ;; Bufferlo：基于原生帧/标签参数的 Buffer 隔离 + 书签式持久工作区
-(keymap-global-unset "C-z")
+(keymap-global-unset "C-c w")
 (use-package bufferlo
   :demand t
   :defines consult-buffer-list-function
   ;; 使用官方短别名绑定，完美适配 Emacs 30+ 内置 which-key 菜单提示
   :bind (("C-x B"   . bufferlo-switch-to-buffer) ; 保留 C-x b 给 Consult；C-u C-x B 可看全局
-         ("C-z i" . bufferlo-ibuffer)          ; / L 可看孤儿 buffer
-         ("C-z -" . bufferlo-remove)           ; 将当前 Buffer 移出当前 Tab（不杀 buffer）
-         ("C-z j" . bufferlo-bm-raise)
-         ("C-z s" . bufferlo-bm-tab-save)
-         ("C-z u" . bufferlo-bm-tab-save-curr) ; 立即更新当前 Tab 书签状态
-         ("C-z l" . bufferlo-bm-tab-load)
-         ("C-z L" . bufferlo-bms-load)
-         ("C-z k" . bufferlo-bm-close)
-         ("C-z S" . bufferlo-set-save)         ; 保存多个 Tab 为一套书签集
-         ("C-z O" . bufferlo-set-load)
-         ("C-z b" . bufferlo-bury)
-         ("C-z c" . bufferlo-remove-non-exclusive-buffers))
+         ("C-c w i" . bufferlo-ibuffer)          ; / L 可看孤儿 buffer
+         ("C-c w -" . bufferlo-remove)           ; 将当前 Buffer 移出当前 Tab（不杀 buffer）
+         ("C-c w j" . bufferlo-bm-raise)
+         ("C-c w s" . bufferlo-bm-tab-save)
+         ("C-c w u" . bufferlo-bm-tab-save-curr) ; 立即更新当前 Tab 书签状态
+         ("C-c w l" . bufferlo-bm-tab-load)
+         ("C-c w L" . bufferlo-bms-load)
+         ("C-c w k" . bufferlo-bm-close)
+         ("C-c w S" . bufferlo-set-save)         ; 保存多个 Tab 为一套书签集
+         ("C-c w O" . bufferlo-set-load)
+         ("C-c w b" . bufferlo-bury)
+         ("C-c w c" . bufferlo-remove-non-exclusive-buffers))
   :custom
   ;; 1. 隔离与 ibuffer 增强（必须在开启 bufferlo-mode 前设置）
   (bufferlo-prefer-local-buffers 'tabs)          ; C-x <left>/<right> 只在当前 Tab 内切 buffer
@@ -69,7 +69,7 @@
   (bufferlo-ibuffer-bind-keys t)                 ; ibuffer 中绑定 - 移出当前工作区
 
   ;; 2. 稳定性与防误删策略
-  (bufferlo-bookmark-tab-replace-policy 'new)    ; 解决 C-z L 互冲
+  (bufferlo-bookmark-tab-replace-policy 'new)    ; 解决 C-c w L 互冲
   (bufferlo-bookmark-tab-duplicate-policy 'raise)
   (bufferlo-kill-modified-buffers-policy nil)
   (bufferlo-close-tab-kill-buffers-prompt t)
