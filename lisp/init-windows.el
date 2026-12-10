@@ -46,6 +46,10 @@
 ;; Bufferlo：基于原生帧/标签参数的 Buffer 隔离 + 书签式持久工作区
 (keymap-global-unset "C-c w")
 (use-package bufferlo
+  :preface
+  (defun hhb/bufferlo-bookmarks-load-p (bookmark-name)
+    "自动加载名称包含\"=al\"(auto-load)标记的bufferlo书签"
+    (string-match-p (rx "=al") bookmark-name))
   :demand t
   :defines consult-buffer-list-function
   ;; 使用官方短别名绑定，完美适配 Emacs 30+ 内置 which-key 菜单提示
@@ -78,7 +82,9 @@
   ;; 3. 原生书签式持久化（定时保存 + 退出保存 + 启动自动恢复）
   (bufferlo-bookmarks-auto-save-interval 120)
   (bufferlo-bookmarks-save-at-emacs-exit 'all)
-  (bufferlo-bookmarks-load-at-emacs-startup 'noload)
+  (bufferlo-bookmarks-load-at-emacs-startup 'pred)
+  (bufferlo-bookmarks-load-at-emacs-startup-tabs-make-frame nil) ;复用初始窗口,不另开新Frame
+  (bufferlo-bookmarks-load-predicate-functions (list #'hhb/bufferlo-bookmarks-load-p))
   (bufferlo-bookmark-inhibit-bookmark-point t)
 
   ; [新增] 排除隐藏 Buffer 和 *Help*/*Messages*/*Completions* 等临时特殊 Buffer，避免书签保存报错
