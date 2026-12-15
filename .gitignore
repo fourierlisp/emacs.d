@@ -18,6 +18,13 @@
 /frame-restore-parameters
 /tabsession.el
 /tabspaces-sessions/
+/ido.last
+/.smex-items
+/smex-items
+/.historian
+/.uptimes.el
+/.achievements
+
 
 # ==========================================
 # 2. Emacs 临时文件、锁文件与备份
@@ -49,6 +56,12 @@ cookies
 /image-dired/
 /thumbs/
 .cache/
+/newsticker
+/emms/
+/swank
+/.cask/
+/.sx/
+/anaconda-mode/
 
 # ==========================================
 # 4. 常见第三方生态运行时文件（按需兼容）
@@ -62,6 +75,9 @@ cookies
 /projectile-bookmarks.eld
 /projectile.cache
 /.sqli_history
+/ditaa*.jar
+/plantuml.jar
+
 
 # ==========================================
 # 5. 操作系统杂项
