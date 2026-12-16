@@ -53,6 +53,7 @@
 (require 'init-windows)
 (require 'init-project)
 (require 'init-ibuffer)
+(require 'init-workspaces)
 
 (require 'init-dired)
 (require 'init-isearch)
