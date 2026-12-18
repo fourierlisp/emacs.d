@@ -60,8 +60,10 @@
             '("C-c" "C-x" "C-h" "M-s" "M-g"))
       (sis-global-respect-mode t)
 
-      ;; 3. 上下文模式（可选，觉得好用再取消注释）：根据光标前后是中文还是英文自动切换
-      ;; (sis-global-context-mode t)
+      ;; 3. 开启行内中英混打模式abce
+      (sis-global-inline-mode t)
+      ;; 允许在英文状态下，连按【2 次空格】临时进入中文输入区：
+      (setq sis-inline-with-other t)
       )))
 
 (provide 'init-locales)

@@ -12,8 +12,8 @@
               ("C-c ! p" . flymake-goto-prev-error)
               ("C-c ! c" . flymake-start))
   ;; Emacs 30+ 可选：在行尾显示诊断信息（可选值：nil / 'short / t）
-  ;; :custom
-  ;; (flymake-show-diagnostics-at-end-of-line t)
+  :custom
+  (flymake-show-diagnostics-at-end-of-line t)
   )
 
 (provide 'init-flymake)
