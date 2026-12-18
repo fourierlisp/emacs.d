@@ -65,7 +65,9 @@
 (require 'init-org-blog)
 
 (require 'init-eglot)
-
+(require 'init-flymake)
+(require 'init-misc)
+(require 'init-lisp)
 
 (require 'init-treesitter)
 ;; 6. 【最后加载】让 custom.el 中的设置生效

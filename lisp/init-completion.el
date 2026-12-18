@@ -30,19 +30,13 @@
   (completion-category-overrides nil))
 
 
+;; Embark 最不可替代的价值其实就是“在 minibuffer 里对补全候选集做动作或导出
 (use-package embark
   :after vertico
   :bind (:map vertico-map
-              ("C-c C-o" . embark-export)
+              ("C-c C-e" . embark-export)
               ("C-c C-c" . embark-act)
-              ("C-c C-l" . embark-collect))
-  ;; :config
-  ;; ;; Compatibility with whole-line-or-region:
-  ;; ;; https://github.com/purcell/whole-line-or-region/issues/30#issuecomment-3388095018
-  ;; (push 'embark--mark-target
-  ;;       (alist-get 'whole-line-or-region-delete-region
-  ;;                  embark-around-action-hooks))
-  )
+              ("C-c C-s" . embark-collect)))
 
 
 (use-package consult

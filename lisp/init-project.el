@@ -15,9 +15,9 @@
   (when (executable-find "rg")
     (setopt xref-search-program 'ripgrep))
 
-  ;;当consult可用时，用 consult-ripgrep 接管 C-x p g
-  (when (fboundp 'consult-ripgrep)
-    (keymap-set project-prefix-map "g" #'consult-ripgrep)))
-
+  ;; ;;当consult可用时，用 consult-ripgrep 接管 C-x p g
+  ;; (when (fboundp 'consult-ripgrep)
+  ;;   (keymap-set project-prefix-map "g" #'consult-ripgrep)))
+)
 (provide 'init-project)
 ;;; init-project.el ends here

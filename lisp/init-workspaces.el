@@ -90,9 +90,28 @@
   :config
   (bufferlo-mode 1)
 
+  ;; 修复 bufferlo 1.2 与 Corfu/posframe 等子 Frame 冲突的上游 Bug：
+  ;; 1) 遍历活跃书签时过滤掉子 Frame（如 EmacsCorfuGUI），避免误触其 tab 初始化
+  (defun hhb/bufferlo-ignore-child-frames (args)
+    (let* ((frames (or (nth 0 args) (frame-list)))
+           (top-frames (seq-filter
+                        (lambda (f)
+                          (and (null (frame-parameter f 'parent-frame))
+                               (null (frame-parameter f 'no-accept-focus))))
+                        frames)))
+      (cons top-frames (cdr args))))
+  (advice-add 'bufferlo--active-bookmarks :filter-args #'hhb/bufferlo-ignore-child-frames)
+
+  ;; 2) 双重保险：防止其他命令（如 C-c w i / C-c w c）触发子 Frame 的 tab 初始化时误清主 Frame
+  (defun hhb/bufferlo-guard-tab-post-open (orig-fn tab)
+    (when (memq tab (frame-parameter nil 'tabs))
+      (funcall orig-fn tab)))
+  (advice-add 'bufferlo--tab-include-exclude-buffers :around #'hhb/bufferlo-guard-tab-post-open)
+
   ;; 零维护适配 Consult（新版 Consult 下按 o <空格> 或 < o 可临时切看其他 Tab 的 buffer）
   (with-eval-after-load 'consult
     (setq consult-buffer-list-function #'bufferlo-local-buffers)))
+
 
 (provide 'init-workspaces)
 ;;; init-workspaces.el ends here
