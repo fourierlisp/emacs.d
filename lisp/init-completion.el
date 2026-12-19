@@ -63,6 +63,8 @@
    ([remap switch-to-buffer-other-frame]  . consult-buffer-other-frame)
    ([remap goto-line] . consult-goto-line)
    ([remap bookmark-jump] . consult-bookmark)
+   ([remap recentf-open] . consult-recent-file)
+   ([remap recentf-open-files] . consult-recent-file)
    ;; M-s bindings in `search-map
    :map search-map
    ("l" . consult-line)

@@ -22,7 +22,6 @@
 (use-package recentf
   :ensure nil
   :hook (after-init . recentf-mode)
-  :bind ("C-x C-r" . recentf-open)
   :custom
   (recentf-max-saved-items 300)
   (recentf-auto-cleanup 'never) ; 禁止自动清理，避免切分支或临时路径缺失导致记录被删
