@@ -19,38 +19,67 @@
 
 
 ;; ============================================================
-;; 跨平台系统输入法自动切换 (sis: Debian 13 & macOS 通用)
+;; 跨平台 sis 纯净源头配置 (Debian 13 & macOS NS 版 Emacs 通用)
+;; 100% 使用底层 C 原语 call-process，彻底绕过 shell-command-to-string：
+;;   - 零 push-mark 调用 -> 绝不污染 global-mark-ring
+;;   - 不起 /bin/sh 子 shell -> 响应更快、笔记本更省电
+;;   - 无需给 Emacs 核心函数打任何 advice 补丁
 ;; ============================================================
+(defun my/sis-get-output (program &rest args)
+  "同步调用 PROGRAM 读取 stdout 并去空白，丢弃 stderr，兼容 TRAMP."
+  (let ((default-directory (expand-file-name "~")))
+    (with-temp-buffer
+      (if (eql 0 (apply #'call-process program nil '(t nil) nil args))
+          (string-trim (buffer-string))
+        ""))))
+
+(defun my/sis-run-cmd (program &rest args)
+  "同步调用 PROGRAM 切换输入法，丢弃所有输出，兼容 TRAMP."
+  (let ((default-directory (expand-file-name "~")))
+    (apply #'call-process program nil nil nil args)))
+
 (use-package sis
   :config
   (let ((sis-ready nil))
     (cond
      ;; --- Debian 13 (Linux) ---
      ((eq system-type 'gnu/linux)
-      (cond
-       ((executable-find "fcitx5-remote")
-        (sis-ism-lazyman-config "1" "2" 'fcitx5)
-        (setq sis-ready t))
-       ((executable-find "fcitx-remote")
-        (sis-ism-lazyman-config "1" "2" 'fcitx)
-        (setq sis-ready t))
-       ((executable-find "ibus")
-        ;; 若用 ibus，切到五笔后在终端跑 `ibus engine`，替换第二个参数
-        (sis-ism-lazyman-config "xkb:us::eng" "rime" 'ibus)
-        (setq sis-ready t))))
-     ;; --- macOS (NS 版 Emacs，通过 macism 切换) ---
+      (if-let* ((bin (or (executable-find "fcitx5-remote")
+                         (executable-find "fcitx-remote"))))
+          (setq sis-external-ism bin
+                sis-english-source "1"
+                sis-other-source "2"
+                sis-do-get (lambda () (my/sis-get-output sis-external-ism))
+                sis-do-set (lambda (source)
+                             (my/sis-run-cmd sis-external-ism
+                                             (if (equal source sis-english-source) "-c" "-o")))
+                sis-ready t)
+        (when-let* ((bin (executable-find "ibus")))
+          ;; 若用 ibus，将 "rime" 替换为 `ibus engine` 查到的五笔引擎名
+          (setq sis-external-ism bin
+                sis-english-source "xkb:us::eng"
+                sis-other-source "rime"
+                sis-do-get (lambda () (my/sis-get-output sis-external-ism "engine"))
+                sis-do-set (lambda (source)
+                             (my/sis-run-cmd sis-external-ism "engine" source))
+                sis-ready t))))
+
+     ;; --- macOS (NS 版 Emacs，通过 macism) ---
      ((eq system-type 'darwin)
-      (when (executable-find "macism")
-        ;; ⚠️ 替换成你刚在终端用 `macism` 查到的【英文ID】和【五笔ID】
-        (sis-ism-lazyman-config
-         "com.apple.keylayout.ABC"
-         "com.apple.inputmethod.SCIM.WBX"
-         'macism)
-        (setq sis-ready t))))
+      (when-let* ((bin (executable-find "macism")))
+        ;; 替换为终端运行 `macism` 查到的【英文ID】和【五笔ID】
+        (setq sis-external-ism bin
+              sis-english-source "com.apple.keylayout.ABC"
+              sis-other-source "com.apple.inputmethod.SCIM.WBX"
+              sis-do-get (lambda () (my/sis-get-output sis-external-ism))
+              sis-do-set (lambda (source)
+                           (my/sis-run-cmd sis-external-ism source))
+              sis-ready t))))
 
     (when sis-ready
       ;; 1. 光标变色提醒：英文时恢复默认（防误触神器） abcd
-      (setq sis-default-cursor-color "#ebd8b7") ;; 英文时的光标颜色（不写则沿用主题原本的偏红色）
+      ;; (setq sis-default-cursor-color "#ebd8b7")
+      (setq sis-default-cursor-color "#de935f")
       (setq sis-other-cursor-color "red")   ;; 中文时的光标颜色
       (sis-global-cursor-color-mode t)
 
@@ -60,7 +89,10 @@
             '("C-c" "C-x" "C-h" "M-s" "M-g"))
       (sis-global-respect-mode t)
 
-      ;; 3. 开启行内中英混打模式abce
+      ;; 3. 放宽定时轮询间隔，更省电（默认 0.2s）
+      (setq sis-auto-refresh-seconds 1)
+
+      ;; 4. 开启行内中英混打模式abce
       (sis-global-inline-mode t)
       ;; 允许在英文状态下，连按【2 次空格】临时进入中文输入区：
       (setq sis-inline-with-other t)

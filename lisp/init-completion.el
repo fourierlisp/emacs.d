@@ -44,13 +44,13 @@
   (declare-function consult-ripgrep "consult")
 
   (defun sanityinc/consult-ripgrep-at-point (&optional dir initial)
-  (interactive (list current-prefix-arg
-                     (if (use-region-p)
-                         (buffer-substring-no-properties
-                          (region-beginning) (region-end))
-                       (if-let* ((s (symbol-at-point)))
-                           (symbol-name s)))))
-  (consult-ripgrep dir initial))
+    (interactive (list current-prefix-arg
+                       (if (use-region-p)
+                           (buffer-substring-no-properties
+                            (region-beginning) (region-end))
+                         (if-let* ((s (symbol-at-point)))
+                             (symbol-name s)))))
+    (consult-ripgrep dir initial))
 
   :init
   ;; Use Consult to display Xref references and definitions.
@@ -62,6 +62,7 @@
    ([remap switch-to-buffer-other-window] . consult-buffer-other-window)
    ([remap switch-to-buffer-other-frame]  . consult-buffer-other-frame)
    ([remap goto-line] . consult-goto-line)
+   ([remap bookmark-jump] . consult-bookmark)
    ;; M-s bindings in `search-map
    :map search-map
    ("l" . consult-line)

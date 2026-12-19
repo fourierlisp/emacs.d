@@ -12,7 +12,7 @@
 ;; 统一管理博客本地根目录
 (defconst hhb/blog-dir
   (file-name-as-directory (expand-file-name "~/blog/"))
-  "博客本地根目录。")
+  "博客本地根目录.")
 
 ;;; ====================================================================
 ;;; 1. org-static-blog 核心配置（按需延迟加载，不拖慢启动）
@@ -83,7 +83,7 @@
 ;;; 2. 博客专属图片归档规则（仅对 ~/blog/posts 和 drafts 生效）
 ;;; ====================================================================
 (defun hhb/blog-setup-org-download ()
-  "在博客文章或草稿中写作时，自动将 org-download 存图目录设为 ../images/文章名/。"
+  "在博客文章或草稿中写作时，自动将 org-download 存图目录设为 ../images/文章名/."
   (when-let* ((file (buffer-file-name)))
     (let ((full-path (expand-file-name file))
           (posts-dir (expand-file-name "posts/" hhb/blog-dir))

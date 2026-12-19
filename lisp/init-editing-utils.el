@@ -14,10 +14,8 @@
 (use-package emacs
   :ensure nil
   :init
-  ;; 确保运行时目录存在(尤其是auto-save-file-name-transforms不会自动创建目录)
-  (dolist (var-dir '("var/autosave/"
-                     "var/backup/"
-                     "var/auto-save-list/"))
+  ;; 确保运行时目录存在
+  (dolist (var-dir '("var/backup/"))
     (make-directory (locate-user-emacs-file var-dir) t))
 
   ;; 批量解锁默认被禁用的聚焦（Narrowing）与选区大小写转换命令
@@ -41,22 +39,15 @@
   (set-mark-command-repeat-pop t)
   ;; 彻底禁用锁文件（防止 .# 死链接干扰开发工具/构建监听器）
   (create-lockfiles nil)
-  ;; 自动保存文件与崩溃恢复索引（集中存进 var/）
-  (auto-save-default nil)
-  (auto-save-file-name-transforms
-   `((".*" ,(locate-user-emacs-file "var/autosave/") t)))
-  (auto-save-list-file-prefix
-   (locate-user-emacs-file "var/auto-save-list/.saves-"))
   ;; 多版本备份(集中存进 var/backup/)
   (make-backup-files t)
   (backup-directory-alist
    `(("." . ,(locate-user-emacs-file "var/backup/"))))
-  (backup-by-copying t)   ;; 复制旧文件做备份（保留原文件 inode，不破坏硬链接与所有者
-  ;; /属组）
-  (version-control t)        ;; 开启数字多版本备份（.~1~, .~2~...）
-  (kept-new-versions 5)      ;; 保留最新 5 个版本
-  (kept-old-versions 2)      ;; 保留最早 2 个版本
-  (delete-old-versions t)    ;; 超出数量的旧版本自动静默清理
+  (backup-by-copying t)
+  (version-control t)
+  (kept-new-versions 5)
+  (kept-old-versions 2)
+  (delete-old-versions t)
   ;; 在左侧边缘栏显示文件首尾与滚动指示符
   (indicate-buffer-boundaries 'left)
   :bind
@@ -69,7 +60,10 @@
 (use-package bookmark
   :ensure nil
   :defer t
+  :hook
+  (bookmark-bmenu-mode . hl-line-mode)
   :custom
+  (bookmark-sort-flag 'last-modified)
   (bookmark-default-file (locate-user-emacs-file "var/bookmarks.el")))
 
 
@@ -77,6 +71,7 @@
 (use-package ediff
   :ensure nil
   :defer t
+  :hook (ediff-prepare-buffer . outline-show-all)
   :custom
   (ediff-split-window-function #'split-window-horizontally)
   (ediff-window-setup-function #'ediff-setup-windows-plain))
@@ -90,7 +85,7 @@
   (tooltip-delay 1.5))
 
 
-;; 选中文字后输入直接替换（替代原来的 after-init-hook）
+;; 选中文字后输入直接替换
 (use-package delsel
   :ensure nil
   :hook (after-init . delete-selection-mode))
@@ -135,7 +130,7 @@
   :ensure nil
   :hook (prog-mode . display-fill-column-indicator-mode)
   :custom
-  (display-fill-column-indicator-character ?|))
+  (display-fill-column-indicator-character ?┊))
 
 
 ;; Rainbow Delimiters
@@ -210,13 +205,11 @@
 (use-package move-dup
   :bind (("M-S-<up>" . move-dup-move-lines-up)
          ("M-S-<down>" . move-dup-move-lines-down)
-         ("C-c d" . move-dup-duplicate-down)
-         ("C-c u" . move-dup-duplicate-up)))
+         ("C-c d" . move-dup-duplicate-down)))
 
 
-;; 未选中区域时，按 M-w / C-w 直接复制 / 剪切当前整行💡 进阶彩蛋：它还支持配合数字前
-;; 缀！比如不选中文字时，你按 M-3 C-w，就会一口气剪切掉从当前行开始的连续 3 整行；按
-;; M-3 M-w 就会一口气复制连续 3 整行！
+;; 未选中区域时，按 M-w / C-w 直接复制 / 剪切当前整行
+;; 💡 进阶彩蛋：它还支持配合数字前缀！比如不选中文字时，你按 C-u 3 C-w，就会一口气剪切掉从当前行开始的连续 3 整行
 (use-package whole-line-or-region
   :diminish whole-line-or-region-local-mode
   :hook (after-init . whole-line-or-region-global-mode))
