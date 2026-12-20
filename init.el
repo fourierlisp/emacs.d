@@ -50,9 +50,9 @@
 
 (require 'init-editing-utils)
 (require 'init-whitespace)
+(require 'init-windows)
 
 (require 'init-sessions)
-(require 'init-windows)
 (require 'init-project)
 (require 'init-ibuffer)
 (require 'init-workspaces)
@@ -69,6 +69,7 @@
 (require 'init-flymake)
 (require 'init-misc)
 (require 'init-lisp)
+
 (require 'init-treesitter)
 
 ;; 6. 【最后加载】让 custom.el 中的设置生效

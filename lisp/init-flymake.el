@@ -2,6 +2,13 @@
 ;;; Commentary:
 ;;; Code:
 
+;; Emacs 30+ 全局受信任内容目录（放顶层，启动即生效）
+;; 由于该段代码主要为flymake打开权限,暂且放在这里
+(when (boundp 'trusted-content)
+  (add-to-list 'trusted-content
+               (file-name-as-directory
+                (abbreviate-file-name (file-truename user-emacs-directory)))))
+
 (use-package flymake
   :ensure nil
   :hook (prog-mode . flymake-mode)
@@ -11,10 +18,8 @@
               ("C-c ! n" . flymake-goto-next-error)
               ("C-c ! p" . flymake-goto-prev-error)
               ("C-c ! c" . flymake-start))
-  ;; Emacs 30+ 可选：在行尾显示诊断信息（可选值：nil / 'short / t）
   :custom
-  (flymake-show-diagnostics-at-end-of-line t)
-  )
+  (flymake-show-diagnostics-at-end-of-line 'short))
 
 (provide 'init-flymake)
 ;;; init-flymake.el ends here

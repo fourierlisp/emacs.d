@@ -1,4 +1,4 @@
-;;; init-windows.el --- Buile-in minimalist window and workspace setup -*- lexical-binding: t -*-
+;;; init-windows.el --- Buile-in minimalist window and workspace setup -*- lexical-binding: t; byte-compile-warnings:(not unresolved free-vars) -*-
 ;;; Commentary:
 ;;; Code:
 

@@ -18,6 +18,7 @@
   :hook (after-init . save-place-mode))
 
 
+;; Inherited from Purcell
 (use-package recentf
   :ensure nil
   :hook (after-init . recentf-mode)
@@ -26,8 +27,14 @@
   (recentf-exclude
    '(file-remote-p
      "/tmp/"
-     "/\\.emacs\\.d/var/" ;;排除掉 .emac.d 里的临时目录
-     "/elpa.*-autoloads\\.el\\'")))
+     "/elpa.*-autoloads\\.el\\'"
+     ;; Exclude the directory in .emacs.d that stores temporary files
+     "/\\.emacs\\.d/var/"
+     ;; 排除整个 elpa/ 或 elpa-30.1/ 目录下的所有文件
+     "/elpa[^/]*/"
+     ;; 排除 Emacs 内置源码目录（/usr/share/emacs/ 等）
+     "/share/emacs/"
+     )))
 
 (provide 'init-sessions)
 ;;; init-sessions.el ends here

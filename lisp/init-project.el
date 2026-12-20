@@ -1,23 +1,21 @@
-;; init-project.el --- Built-in minimalist project management -*- lexical-binding: t -*-
-
+;;; init-project.el --- minimalist setting -*- lexical-binding: t -*-
 ;;; Commentary:
-;; Project management using built-in project.el.
-
+;; Project management and xref search using built-in packages.
 ;;; Code:
+
+(use-package xref
+  :ensure nil
+  :defer t
+  :config
+  (when (executable-find "rg")
+    (setopt xref-search-program 'ripgrep)))
 
 (use-package project
   :ensure nil
-  :defer t
+  :demand t
   :custom
   (project-vc-extra-root-markers '(".project" "pyproject.toml" "package.json"))
-  (project-mode-line t)
-  :config
-  (when (executable-find "rg")
-    (setopt xref-search-program 'ripgrep))
+  (project-mode-line t))
 
-  ;; ;;当consult可用时，用 consult-ripgrep 接管 C-x p g
-  ;; (when (fboundp 'consult-ripgrep)
-  ;;   (keymap-set project-prefix-map "g" #'consult-ripgrep)))
-)
 (provide 'init-project)
 ;;; init-project.el ends here
