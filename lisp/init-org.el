@@ -1,4 +1,4 @@
-;;; init-org.el --- Org-mode config -*- lexical-binding: t -*-
+;;; init-org.el --- Org-mode config -*- lexical-binding: t; byte-compile-warnings:(not unresolved free-vars); -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -16,14 +16,13 @@
   :custom
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
-  (org-use-sub-superscripts '{})        ;; 仅对 _{} 和 ^{} 启用上下标，防止代码/文件名下划线错乱
-  (org-edit-src-content-indentation 0)  ;; 代码块内容顶格不额外缩进
+  (org-use-sub-superscripts '{})
+  ;; (org-edit-src-content-indentation 0)  ;; 代码块内容顶格不额外缩进
   (org-tags-column 0)
   (org-log-into-drawer t)
    ;; 图片实时预览（笔记与博客通用）
   (org-startup-with-inline-images t)
   (org-image-actual-width '(700)))      ;; 有 #+ATTR_HTML :width 时按设定显示，否则默认 600px
-
 
 (use-package olivetti
   :hook (org-mode . olivetti-mode)
@@ -74,7 +73,7 @@
         (if (null unused)
             (message "非常干净！当前笔记的图片目录没有多余废图。")
           (dolist (img unused)
-            (when (y-or-n-p (format "将未引用的图片移至回收站? %s "
+            (when (y-or-n-p (format "将未引用的图片 %s 移至回收站? "
                                     (file-name-nondirectory img)))
               (move-file-to-trash img)))
           ;; 如果子目录已清空，顺便询问是否删除空目录

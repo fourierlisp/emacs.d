@@ -60,10 +60,11 @@
 (require 'init-dired)
 (require 'init-isearch)
 
-(require 'init-vc)
-
 (require 'init-org)
 (require 'init-org-blog)
+
+(require 'init-vc)
+(require 'init-git)
 
 (require 'init-eglot)
 (require 'init-flymake)

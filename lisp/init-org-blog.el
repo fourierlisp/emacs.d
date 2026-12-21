@@ -1,4 +1,4 @@
-;;; init-org-blog.el --- 个人静态博客配置 -*- lexical-binding: t; -*-
+;;; init-org-blog.el --- 个人静态博客配置 -*- lexical-binding: t; byte-compile-warnings:(not unresolved free-vars); -*-
 
 ;;; Commentary:
 ;; 基于 org-static-blog 的博客专属配置，包含：
@@ -99,7 +99,7 @@
 ;;; 3. 博客孤儿图片安全清理工具（M-x hhb/blog-clean-unused-images）
 ;;; ====================================================================
 (defun hhb/blog-clean-unused-images ()
-  "扫描 ~/blog/images/，找出未被任何博文或草稿引用的图片，确认后移至回收站。"
+  "扫描 ~/blog/images/，找出未被任何博文或草稿引用的图片，确认后移至回收站."
   (interactive)
   (let* ((case-fold-search t)
          (img-dir (expand-file-name "images/" hhb/blog-dir))
@@ -124,7 +124,7 @@
     (if (null unused)
         (message "目录非常干净，没有未使用的孤儿图片！")
       (dolist (img unused)
-        (when (y-or-n-p (format "将未使用的图片移至回收站? %s " (file-relative-name img hhb/blog-dir)))
+        (when (y-or-n-p (format "将未使用的图片 %s 移至回收站? " (file-relative-name img hhb/blog-dir)))
           (move-file-to-trash img)
           (message "已移至回收站: %s" (file-relative-name img hhb/blog-dir)))))))
 

@@ -40,6 +40,7 @@
   ;; 彻底禁用锁文件（防止 .# 死链接干扰开发工具/构建监听器）
   (create-lockfiles nil)
   ;; 多版本备份(集中存进 var/backup/)
+  (auto-save-default nil)
   (make-backup-files t)
   (backup-directory-alist
    `(("." . ,(locate-user-emacs-file "var/backup/"))))

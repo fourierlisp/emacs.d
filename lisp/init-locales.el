@@ -1,4 +1,4 @@
-;;; init-locales.el --- Configure default locale -*- lexical-binding: t; -*-
+;;; init-locales.el --- Configure default locale -*- lexical-binding: t; byte-compile-warnings:(not unresolved free-vars)-*-
 ;;; Commentary:
 ;;; Code:
 
@@ -17,7 +17,6 @@
     (setq locale-coding-system 'utf-8)
     (set-selection-coding-system 'utf-8)))
 
-
 ;; ============================================================
 ;; 跨平台 sis 纯净源头配置 (Debian 13 & macOS NS 版 Emacs 通用)
 ;; 100% 使用底层 C 原语 call-process，彻底绕过 shell-command-to-string：
@@ -26,7 +25,7 @@
 ;;   - 无需给 Emacs 核心函数打任何 advice 补丁
 ;; ============================================================
 (defun my/sis-get-output (program &rest args)
-  "同步调用 PROGRAM 读取 stdout 并去空白，丢弃 stderr，兼容 TRAMP."
+  "同步调用 PROGRAM（传入 ARGS） 读取 stdout 并去空白，丢弃 stderr，兼容 TRAMP."
   (let ((default-directory (expand-file-name "~")))
     (with-temp-buffer
       (if (eql 0 (apply #'call-process program nil '(t nil) nil args))
@@ -34,9 +33,14 @@
         ""))))
 
 (defun my/sis-run-cmd (program &rest args)
-  "同步调用 PROGRAM 切换输入法，丢弃所有输出，兼容 TRAMP."
+  "同步调用 PROGRAM（传入 ARGS）切换输入法，丢弃所有输出，兼容 TRAMP."
   (let ((default-directory (expand-file-name "~")))
     (apply #'call-process program nil nil nil args)))
+
+(defun my/sis-focus-in-english ()
+  "焦点回到 Emacs 时，自动切为英文输入法."
+  (when (eq (frame-focus-state) t)
+    (sis-set-english)))
 
 (use-package sis
   :config
@@ -96,6 +100,9 @@
       (sis-global-inline-mode t)
       ;; 允许在英文状态下，连按【2 次空格】临时进入中文输入区：
       (setq sis-inline-with-other t)
+      ;; 当 emacs 获取焦点后,自动设成英文输入法
+      (add-function :after after-focus-change-function
+                    #'my/sis-focus-in-english)
       )))
 
 (provide 'init-locales)

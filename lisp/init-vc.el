@@ -7,6 +7,8 @@
 ;;; Code:
 
 (use-package diff-hl
+  :functions (diff-hl-flydiff-mode
+              global-diff-hl-show-hunk-mouse-mode)
   :hook
   (after-init . global-diff-hl-mode)
   (dired-mode . diff-hl-dired-mode-unless-remote)

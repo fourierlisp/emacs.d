@@ -11,6 +11,10 @@
 
 (use-package flymake
   :ensure nil
+  :init
+  ;; 必须在 flymake 加载前设置，否则 keymap 已经绑在 left-fringe 上了
+  ;; 避免与diff-hl的left0fringe冲突
+  (setq flymake-fringe-indicator-position 'right-fringe)
   :hook (prog-mode . flymake-mode)
   :bind (:map flymake-mode-map
               ("C-c ! l" . flymake-show-buffer-diagnostics)
@@ -19,7 +23,7 @@
               ("C-c ! p" . flymake-goto-prev-error)
               ("C-c ! c" . flymake-start))
   :custom
-  (flymake-show-diagnostics-at-end-of-line 'short))
+  (flymake-show-diagnostics-at-end-of-line 'nil))
 
 (provide 'init-flymake)
 ;;; init-flymake.el ends here
