@@ -30,9 +30,9 @@ Selectively runs either `after-make-console-frame-hooks' or
 (defun hhb/setup-gui-fonts ()
   "Set default and CJK fonts for GUI frames once."
   (let* ((font "Maple Mono Normal NF CN")
-         ;; macOS 用 23pt（浮点）；Linux 锁定 25px（整数，5 的倍数防止 24px 错位）
+         ;; macOS 用 23pt（浮点）；Linux 锁定 25px or 30px（整数，5 的倍数防止 24px 错位）
          (spec (font-spec :family font
-                          :size (if (eq system-type 'darwin) 23.0 25))))
+                          :size (if (eq system-type 'darwin) 23.0 28))))
     (when (find-font spec)
       (set-face-attribute 'default nil :font spec)
       (set-face-attribute 'fixed-pitch nil :family font)
